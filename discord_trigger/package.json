@@ -1,0 +1,11 @@
+{
+  "name": "freeride-brief-trigger",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "register": "node scripts/register_commands.mjs",
+    "deploy": "npx wrangler deploy"
+  }
+}

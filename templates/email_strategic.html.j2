@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engelberg Strategic Storm Planner</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 16px; background: #f4f6f8; color: #1a202c; }
+  .container { max-width: 640px; margin: 0 auto; background: #ffffff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .banner { padding: 20px; color: #ffffff; background: #1e3a8a; }
+  .section { padding: 16px 20px; border-bottom: 1px solid #e2e8f0; }
+  table.data { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.data th, table.data td { padding: 7px 6px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  .footer { padding: 16px 20px; font-size: 11px; color: #64748b; background: #f8fafc; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="banner">
+    <div style="font-size:12px; text-transform:uppercase; letter-spacing:1px;">Engelberg 14-Day Storm Planner</div>
+    <h1 style="margin:4px 0 6px; font-size:24px;">{{ verdict.verdict }}</h1>
+    <div style="font-size:15px;">{{ verdict.headline }}</div>
+  </div>
+
+  <div class="section">
+    <h2 style="margin-top:0; font-size:16px;">Executive Summary &amp; Top PTO Windows</h2>
+    <ul style="padding-left:18px; margin:8px 0;">
+      {% for item in verdict.executive_summary %}
+      <li style="margin-bottom:6px;">{{ item }}</li>
+      {% endfor %}
+    </ul>
+    {% if verdict.best_pto_days %}
+    <table class="data" style="margin-top:10px;">
+      <tr><th>Date</th><th>Confidence</th><th>Rationale</th></tr>
+      {% for pto in verdict.best_pto_days %}
+      {% set pto_iso = pto.date | extract_iso %}
+      {% set pto_row = outlook_by_date.get(pto_iso) if pto_iso else none %}
+      <tr>
+        <td>
+          <strong>{{ pto.date | fmt_day }}</strong>
+          {% if pto_row and pto_row.truebsee_rain_risk %}<br><span style="color:#b45309; font-size:11px;">⚠️ Trübsee rain</span>{% endif %}
+          {% if pto_row and pto_row.max_gust_kmh >= wind_hold_moderate_max_kmh %}<br><span style="color:#b45309; font-size:11px;">⚠️ {{ pto_row.max_gust_kmh|round(0)|int }} km/h gusts</span>{% endif %}
+        </td>
+        <td>{{ pto.confidence }}</td>
+        <td>{{ pto.rationale }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+    {% if snapshot.analytics.bluebird_candidates %}
+    <p style="font-size:12px; margin:10px 0 0;"><strong>Bluebird Candidates:</strong>
+      {% for bb in snapshot.analytics.bluebird_candidates[:3] %}
+      {{ bb.date | fmt_day }} ({{ bb.sunshine_hours|round(0)|int }}h sun, {{ bb.max_gust_kmh|round(0)|int }} km/h){% if not loop.last %} · {% endif %}
+      {% endfor %}
+    </p>
+    {% endif %}
+  </div>
+
+  <div class="section">
+    <h2 style="margin-top:0; font-size:16px;">14-Day Multi-Model Outlook (Stand 2428m)</h2>
+    {% set ns = namespace(any_rain=false) %}
+    <table class="data">
+      <tr><th>Day</th><th>ICON</th><th>ECMWF</th><th>GFS</th><th>Fz Lvl</th><th>Sun</th><th>Gust</th></tr>
+      {% for row in snapshot.analytics.daily_outlook %}
+      {% if row.truebsee_rain_risk %}{% set ns.any_rain = true %}{% endif %}
+      <tr{% if row.is_weekend %} style="background:#f8fafc;"{% endif %}>
+        <td>{% if row.is_weekend %}<strong>{{ row.weekday }} {{ row.date[5:] }}</strong>{% else %}{{ row.weekday }} {{ row.date[5:] }}{% endif %}</td>
+        <td>{{ (row.snow_icon_cm|round(1)|string + 'cm') if row.snow_icon_cm is not none else '—' }}</td>
+        <td>{{ (row.snow_ecmwf_cm|round(1)|string + 'cm') if row.snow_ecmwf_cm is not none else '—' }}</td>
+        <td>{{ (row.snow_gfs_cm|round(1)|string + 'cm') if row.snow_gfs_cm is not none else '—' }}</td>
+        <td>{% if row.freezing_level_m is not none %}{{ row.freezing_level_m|int }}{% if row.truebsee_rain_risk %}r ⚠️{% else %}m{% endif %}{% else %}—{% endif %}</td>
+        <td>{{ row.sunshine_hours }}h</td>
+        <td>{{ row.max_gust_kmh|round(0)|int }} km/h</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% if ns.any_rain %}
+    <p style="font-size:11px; color:#64748b; margin:6px 0 0;"><em>*r = rain risk at Trübsee 1800m*</em></p>
+    {% endif %}
+  </div>
+
+  <div class="section">
+    <h2 style="margin-top:0; font-size:16px;">AlpsPass Quick Compare (72h / 144h)</h2>
+    <table class="data">
+      <tr><th>Resort</th><th>72h Snow</th><th>144h Snow</th><th>Note</th></tr>
+      <tr><td><strong>Engelberg (Stand)</strong></td><td>{{ snapshot.analytics.stand_snow.h72_cm }} cm</td><td>{{ snapshot.analytics.stand_snow.h144_cm }} cm</td><td><em>Baseline</em></td></tr>
+      {% for ap in snapshot.analytics.alpspass %}
+      <tr>
+        <td>{{ ap.resort_name }}</td>
+        <td>{{ ap.snow_72h_cm }} cm</td>
+        <td>{{ ap.snow_144h_cm }} cm</td>
+        <td>{{ ap.reason or '—' }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% if verdict.alpspass_recommendation %}
+    <p style="font-size:12px; margin:8px 0 0;"><strong>Takeaway:</strong> {{ verdict.alpspass_recommendation }}</p>
+    {% endif %}
+  </div>
+
+  {% if snapshot.analytics.storm_confidence or snapshot.analytics.seven_day_memory or snapshot.analytics.foehn_status or snapshot.valley_snow or tit2_station or snapshot.slf_bulletin or (snapshot.guide_report and verdict.field_report_summary) %}
+  <div class="section">
+    <h3>Ensemble Confidence, Snowpack Base &amp; Föhn / Stau</h3>
+    {% if snapshot.analytics.storm_confidence %}
+    {% set sc = snapshot.analytics.storm_confidence %}
+    <p><strong>Storm Signal:</strong> {{ sc.storm_signal }}{% if sc.peak_window %} ({{ sc.peak_window }}){% endif %} · <strong>Confidence:</strong> {{ sc.confidence_tier }}<br>
+       72h: {{ sc.h72_p25_cm|round(0)|int }}–{{ sc.h72_p75_cm|round(0)|int }} cm (med {{ sc.h72_p50_cm|round(0)|int }} cm, {{ sc.prob_72h_ge_15cm|round(0)|int }}% &ge; 15 cm) |
+       D4–6: {{ sc.d4_6_p25_cm|round(0)|int }}–{{ sc.d4_6_p75_cm|round(0)|int }} cm (med {{ sc.d4_6_p50_cm|round(0)|int }} cm) |
+       144h: {{ sc.h144_p25_cm|round(0)|int }}–{{ sc.h144_p75_cm|round(0)|int }} cm (med {{ sc.h144_p50_cm|round(0)|int }} cm)
+       {% if sc.d7_10_p50_cm >= 10 or sc.d7_10_p75_cm >= 20 %}<br>D7–10 Watch: med {{ sc.d7_10_p50_cm|round(0)|int }} cm (P75 {{ sc.d7_10_p75_cm|round(0)|int }} cm){% endif %}
+    </p>
+    {% endif %}
+    {% if snapshot.analytics.seven_day_memory %}
+    <p><strong>7d Pre-Storm Base:</strong> {{ snapshot.analytics.seven_day_memory.summary_label }} ({{ snapshot.analytics.seven_day_memory.snowfall_7d_cm|round(1) }} cm)</p>
+    {% endif %}
+    {% if (snapshot.valley_snow and snapshot.valley_snow.snow_depth_cm is not none) or (tit2_station and tit2_station.snow_depth_cm is not none) %}
+    <p><strong>Snow Base:</strong>
+      {% if snapshot.valley_snow and snapshot.valley_snow.snow_depth_cm is not none %}ENG {{ snapshot.valley_snow.elevation_m }}m: {{ snapshot.valley_snow.snow_depth_cm|round(0)|int }} cm{% endif %}
+      {% if (snapshot.valley_snow and snapshot.valley_snow.snow_depth_cm is not none) and (tit2_station and tit2_station.snow_depth_cm is not none) %} · {% endif %}
+      {% if tit2_station and tit2_station.snow_depth_cm is not none %}TIT2 {{ tit2_station.elevation_m or 2149 }}m: {{ tit2_station.snow_depth_cm|round(0)|int }} cm{% endif %}
+    </p>
+    {% endif %}
+    {% if snapshot.slf_bulletin and snapshot.slf_bulletin.danger_rating is not none %}
+    <p><strong>SLF Snowpack:</strong> Level {{ snapshot.slf_bulletin.danger_rating }}{% if 'persistent_weak_layers' in (snapshot.slf_bulletin.problems or []) %} · <strong>Persistent Weak Layers active</strong>{% elif snapshot.slf_bulletin.problems %} · {{ snapshot.slf_bulletin.problems | map('fmt_slf_problem') | join(', ') }}{% endif %}</p>
+    {% endif %}
+    {% if snapshot.analytics.foehn_status %}
+    <p><strong>Föhn / Stau (6d):</strong> {{ snapshot.analytics.foehn_status.regime }} — {{ snapshot.analytics.foehn_status.summary }}</p>
+    {% endif %}
+    {% if snapshot.guide_report and verdict.field_report_summary %}
+    <p><strong>Local Field Report ({{ snapshot.guide_report.source_name }}):</strong> {{ verdict.field_report_summary }}</p>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <div class="footer">
+    <div><strong>Deep-Dive Links:</strong>
+      {% for label, url in deep_dive_links %}
+      <a href="{{ url }}">{{ label }}</a>{% if not loop.last %} · {% endif %}
+      {% endfor %}
+    </div>
+    <p style="margin:8px 0 4px;">Attribution: WSL Institute for Snow and Avalanche Research SLF (<a href="https://www.slf.ch">www.slf.ch</a>, CC BY 4.0) · MeteoSwiss · Open-Meteo</p>
+    <div>Generated: {{ snapshot.generated_at.strftime('%Y-%m-%d %H:%M %Z') }} | Model: {{ usage.model }} | Tokens: {{ usage.total_tokens }} | Est. Cost: ${{ '%.4f'|format(usage.estimated_cost_usd) }} (CHF {{ '%.4f'|format(usage.estimated_cost_chf) }})</div>
+  </div>
+</div>
+</body>
+</html>

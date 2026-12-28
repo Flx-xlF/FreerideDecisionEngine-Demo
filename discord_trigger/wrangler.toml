@@ -1,0 +1,12 @@
+name = "freeride-brief-trigger"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+GITHUB_OWNER = "<your-github-user>"
+GITHUB_REPO = "<your-repo>"
+GITHUB_REF = "main"
+
+# Optional: enable Cloudflare Cron Triggers to replace GitHub Actions' `on: schedule:`.
+# [triggers]
+# crons = ["12 18 * * *", "12 9 * * *"]

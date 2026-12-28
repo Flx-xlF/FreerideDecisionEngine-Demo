@@ -1,0 +1,415 @@
+{
+  "generated_at": "2026-12-28T18:12:00+01:00",
+  "scenarios": [
+    {
+      "id": "tactical-nogo",
+      "tab_label": "Tactical · NO-GO",
+      "tab_sub": "Storm / Wind-Hold",
+      "badge": "NO-GO",
+      "accent": "#EF4444",
+      "ping": null,
+      "bot_name": "FreerideDecisionEngine",
+      "bot_tag": "APP",
+      "timestamp": "Mon Dec 28 · 06:45 CET",
+      "title": "[TACTICAL · AM Confirm · Mon Dec 28] NO-GO",
+      "subtitle": "97 km/h Titlis gusts, alpine whiteout above 2200 m, and breakable refrozen rain crust — save your legs and pivot to sheltered AlpsPass terrain.",
+      "summary_bullets": [
+        "High wind-hold risk: live Titlis gusts hit 97 km/h (forecast 96 km/h NW), exposing upper lifts and ridges to prolonged closures.",
+        "Visibility collapses to Whiteout / In Cloud above 2200 m; only Trübsee (1800 m) sits below the main cloud deck with flat light.",
+        "Overnight refreeze locked prior rain into a breakable crust around Stand/Jochpass (`TIT2` 2149 m snow-surface min -6.0°C); 3020 m stays cold and wind-scoured."
+      ],
+      "fields": [
+        {
+          "name": "Conditions",
+          "value": "**Snow (Stand):** +2 cm overnight · +3 cm ski day\n**Surface:** Rain Crust Risk · **Alpine Gusts:** 96 km/h (NW)\n**Pressure Regime:** North Stau (ΔP -6.2 hPa LUG→ALT)",
+          "inline": false
+        },
+        {
+          "name": "SLF Danger",
+          "value": "**Level 2+ (Moderate+)** · Wind Slab · Above 2200 m · Aspects N, NE, E, SE\n*Tendency: Rising slightly with fresh NW transport*",
+          "inline": false
+        },
+        {
+          "name": "Altitude Matrix (1800 / 2428 / 3020 m)",
+          "value": "• **Titlis 3020 m:** +4 cm · 0.0 mm rain · -9°/-7°C · Wind-Scoured / Cold · **Whiteout**\n• **Stand 2428 m:** +3 cm · 0.0 mm rain · -5°/-3°C · Breakable Crust · **Whiteout**\n• **Trübsee 1800 m:** +1 cm · 0.8 mm rain · -1°/+1°C · Refrozen Hardpack · **Flat Light**",
+          "inline": false
+        },
+        {
+          "name": "Surface Physics & Telemetry",
+          "value": "**Overnight:** Breakable Crust Risk (`TIT2` 2149 m snow-surface min -6.0°C, air -3.1°C, 24h delta +2 cm)\n**Live Titlis (3020 m):** -8.4°C · 64 km/h sustained · **97 km/h gusts** (fresh, 10 min ago)\n**Snow Base (ENG 1036 m):** 14 cm · *exits bare/unskiable*",
+          "inline": false
+        },
+        {
+          "name": "AlpsPass Wind-Shelter Pivot",
+          "value": "Engelberg is wind-held. Best sheltered alternatives (72h gusts):\n• **Jungfrau Ski Region:** 52 km/h max · +8 cm 72h (trees below 2100 m)\n• **Adelboden-Lenk:** 48 km/h max · +5 cm 72h (protected mid-mountain)\n• **Aletsch Arena:** 54 km/h max · +6 cm 72h (better southern light)",
+          "inline": false
+        }
+      ],
+      "webcams": [
+        {
+          "name": "Titlis",
+          "elevation": "3020 m",
+          "status": "Whiteout",
+          "detail": "Zero contrast · wind-scoured ridge · visibility < 50 m",
+          "tone": "nogo"
+        },
+        {
+          "name": "Jochpass",
+          "elevation": "2207 m",
+          "status": "Low Fog",
+          "detail": "Cloud cap sitting across col · flat light · drifting snow",
+          "tone": "warn"
+        },
+        {
+          "name": "Trübsee",
+          "elevation": "1800 m",
+          "status": "Below Cloud Deck",
+          "detail": "Diffused grey light · wet/refrozen pack near lake",
+          "tone": "neutral"
+        }
+      ],
+      "webcam_note": "Live Roundshot JPEG snapshots are omitted from the public static demo to respect third-party redistribution terms.",
+      "omitted_sections": [
+        "Aspect Matrix (2428 m · 35°) — suppressed on NO-GO / wind-hold",
+        "Brunni Ops — hidden (status feed > 24h stale)",
+        "AM vs. PM Window — suppressed (no improving afternoon clearing)"
+      ],
+      "footer": "Option C Tactical Compaction · SLF (CC BY 4.0) · MeteoSwiss OGD · Open-Meteo",
+      "physics_json": {
+        "mode": "tactical",
+        "run_type": "am_confirm",
+        "target_date": "2026-12-28",
+        "verdict": "NO-GO",
+        "wind_hold_risk": "High",
+        "max_gust_kmh": 96.0,
+        "live_titlis": {
+          "temp_c": -8.4,
+          "wind_kmh": 64.0,
+          "gust_kmh": 97.0,
+          "age_hours": 0.17,
+          "is_fresh": true
+        },
+        "foehn_status": {
+          "regime": "North Stau",
+          "forecast_min_delta_hpa": -6.2
+        },
+        "slf_bulletin": {
+          "danger_rating": 2,
+          "subdivision": "plus",
+          "elevation_bound": "2200 m",
+          "problems": ["Wind Slab"],
+          "aspects": ["N", "NE", "E", "SE"]
+        },
+        "surface_physics": {
+          "overnight_refreeze_flag": "Breakable Crust Risk",
+          "tit2_surface_min_c": -6.0,
+          "tit2_air_min_c": -3.1,
+          "valley_exit": "bare/unskiable"
+        },
+        "elevation_matrix": [
+          { "band": "Titlis", "elev_m": 3020, "snow_24h_cm": 4.0, "rain_mm": 0.0, "surface": "Wind-Scoured / Cold", "visibility": "Whiteout / In Cloud" },
+          { "band": "Stand", "elev_m": 2428, "snow_24h_cm": 3.0, "rain_mm": 0.0, "surface": "Breakable Crust", "visibility": "Whiteout / In Cloud" },
+          { "band": "Trübsee", "elev_m": 1800, "snow_24h_cm": 1.0, "rain_mm": 0.8, "surface": "Refrozen Hardpack", "visibility": "Flat Light / Variable" }
+        ],
+        "alpspass_pivot_triggered": true,
+        "brunni_is_stale": true,
+        "compacted_sections_omitted": ["aspect_matrix", "brunni_ops", "intraday_windows"]
+      },
+      "guardrails": [
+        { "name": "NO-GO Compaction", "severity": "info", "detail": "Suppresses Aspect Matrix and non-improving AM vs. PM Window on NO-GO verdicts so the mobile card leads with stop criteria." },
+        { "name": "Live Wind Override", "severity": "critical", "detail": "Flags live Titlis gusts (97 km/h) on AM Confirm regardless of LLM phrasing." },
+        { "name": "Overnight Crust Guard", "severity": "warn", "detail": "Prepends Breakable Crust Risk using TIT2 2149 m snow-surface min (-6.0°C) while keeping the cold 3020 m band free of false crust tags." },
+        { "name": "Stale Ops Suppression", "severity": "info", "detail": "Omits Brunni Ops completely because the last upstream update exceeded the freshness threshold." },
+        { "name": "AlpsPass Wind-Shelter Pivot", "severity": "good", "detail": "Surfaces calmer AlpsPass alternatives (Jungfrau, Adelboden-Lenk, Aletsch Arena) only when Engelberg faces wind-hold or trails by ≥ 10 cm." },
+        { "name": "Zero @here Ping", "severity": "info", "detail": "Silences Discord @here notifications on NO-GO / MARGINAL briefs — pings fire only on GO or BOOK PTO." }
+      ]
+    },
+    {
+      "id": "tactical-go",
+      "tab_label": "Tactical · GO",
+      "tab_sub": "Post-Storm Bluebird",
+      "badge": "GO",
+      "accent": "#10B981",
+      "ping": "@here",
+      "bot_name": "FreerideDecisionEngine",
+      "bot_tag": "APP",
+      "timestamp": "Sun Jan 3 · 06:42 CET",
+      "title": "[TACTICAL · AM Confirm · Sun Jan 3] GO",
+      "subtitle": "Cold post-storm bluebird clearing: +24 cm overnight at Stand, 0 mm rain, 22 km/h gusts, 8.0h sun, and sub-zero valley temperatures.",
+      "summary_bullets": [
+        "Prime cold reset: +24 cm dry powder overnight at Stand (2428 m) on top of 42 cm 72h storm snow, with FzLvl below 400 m all day.",
+        "Calm winds (22 km/h max gusts) and 8.0h sunshine deliver full alpine lift access and high-contrast visibility from first chair.",
+        "Respect SLF Level 3 (Considerable) wind slabs above 2000 m on N–E–SE lee aspects; target sheltered Laub, Jochstock flanks, and protected glades first."
+      ],
+      "fields": [
+        {
+          "name": "Conditions",
+          "value": "**Snow (Stand):** +24 cm overnight · +0 cm ski day\n**Surface:** Dry / Cold Powder · **Alpine Gusts:** 22 km/h (N)\n**Pressure Regime:** Neutral High Pressure (8.0h sun)",
+          "inline": false
+        },
+        {
+          "name": "SLF Danger",
+          "value": "**Level 3 (Considerable)** · Wind Slab · Above 2000 m · Aspects N, NE, E, SE\n*Single-person load sufficient on fresh steep lee pockets*",
+          "inline": false
+        },
+        {
+          "name": "Aspect Matrix (2428 m · 35°)",
+          "value": "• **N:** Solar **Low** · Wind **Lee-Loaded** → Cold Dry Powder (watch slabs)\n• **E:** Solar **Mod AM** · Wind **Cross-Loaded** → Soft AM / Light Settle\n• **S:** Solar **Mod** · Wind **Scoured / Variable** → Sun-Warmed After 12:30\n• **W:** Solar **Mod PM** · Wind **Sheltered** → Cold Morning, Soft PM",
+          "inline": false
+        },
+        {
+          "name": "Altitude Matrix (1800 / 2428 / 3020 m)",
+          "value": "• **Titlis 3020 m:** +29 cm · 0.0 mm rain · -13°/-10°C · Dry / Cold Powder · **Good Contrast**\n• **Stand 2428 m:** +24 cm · 0.0 mm rain · -9°/-6°C · Dry / Cold Powder · **Good Contrast**\n• **Trübsee 1800 m:** +16 cm · 0.0 mm rain · -5°/-2°C · Dry / Cold Powder · **Good Contrast**",
+          "inline": false
+        },
+        {
+          "name": "AM vs. PM Window",
+          "value": "• **AM (08:30–12:00):** Stand +0 cm · -9°C · 20 km/h · **Good Contrast** → Prioritize N/W cold lines before crowds\n• **PM (12:00–16:00):** Stand +0 cm · -6°C · 22 km/h · **Good Contrast** → Follow sun to softer W/S-facing transitions",
+          "inline": false
+        },
+        {
+          "name": "Surface Physics & Telemetry",
+          "value": "**Overnight:** Cold Dry Overnight (`TIT2` 2149 m snow-surface min -14.2°C, air -9.8°C, **+23 cm 24h delta**)\n**Live Titlis (3020 m):** -12.1°C · 15 km/h sustained · 22 km/h gusts (fresh, 8 min ago)\n**Snow Base (ENG 1036 m):** 38 cm · *+21 cm 24h · valley exit open*",
+          "inline": false
+        },
+        {
+          "name": "Brunni Ops",
+          "value": "Ristis Cablecar: **Open** · Brunnihütte Chair: **Open** · Valley Run: **Open** · *Updated today 06:30*",
+          "inline": false
+        }
+      ],
+      "webcams": [
+        {
+          "name": "Titlis",
+          "elevation": "3020 m",
+          "status": "Bluebird",
+          "detail": "Clear horizon · fresh spindrift · full alpine visibility",
+          "tone": "go"
+        },
+        {
+          "name": "Jochpass",
+          "elevation": "2207 m",
+          "status": "Clear & Crisp",
+          "detail": "High contrast · settled cold slab shadows on lee faces",
+          "tone": "go"
+        },
+        {
+          "name": "Trübsee",
+          "elevation": "1800 m",
+          "status": "Full Sun",
+          "detail": "Cold valley floor · deep fresh cover · tracks visible",
+          "tone": "go"
+        }
+      ],
+      "webcam_note": "Live Roundshot JPEG snapshots are omitted from the public static demo to respect third-party redistribution terms.",
+      "omitted_sections": [],
+      "footer": "Full Uncompacted Tactical Brief · SLF (CC BY 4.0) · MeteoSwiss OGD · Open-Meteo",
+      "physics_json": {
+        "mode": "tactical",
+        "run_type": "am_confirm",
+        "target_date": "2027-01-03",
+        "verdict": "GO",
+        "wind_hold_risk": "Low",
+        "max_gust_kmh": 22.0,
+        "sunshine_hours": 8.0,
+        "freezing_level_range_m": [0, 380],
+        "stand_snow": {
+          "overnight_cm": 24.0,
+          "ski_day_cm": 0.0,
+          "h72_cm": 42.0
+        },
+        "slf_bulletin": {
+          "danger_rating": 3,
+          "subdivision": "neutral",
+          "elevation_bound": "2000 m",
+          "problems": ["Wind Slab"],
+          "aspects": ["N", "NE", "E", "SE"]
+        },
+        "aspect_conditions": [
+          { "aspect": "N", "solar_load": "Low", "wind_effect": "Lee-Loaded", "surface": "Cold Dry Powder" },
+          { "aspect": "E", "solar_load": "Mod AM", "wind_effect": "Cross-Loaded", "surface": "Soft AM / Light Settle" },
+          { "aspect": "S", "solar_load": "Mod", "wind_effect": "Scoured / Variable", "surface": "Sun-Warmed After 12:30" },
+          { "aspect": "W", "solar_load": "Mod PM", "wind_effect": "Sheltered", "surface": "Cold Morning, Soft PM" }
+        ],
+        "surface_physics": {
+          "overnight_refreeze_flag": "Cold Dry Overnight",
+          "tit2_surface_min_c": -14.2,
+          "tit2_snow_delta_24h_cm": 23.0,
+          "valley_snow_cm": 38.0
+        },
+        "brunni_live": {
+          "is_stale": false,
+          "ristis_cablecar_open": true,
+          "brunnihuette_chair_open": true,
+          "valley_run_open": true
+        }
+      },
+      "guardrails": [
+        { "name": "Physical Solar Timing", "severity": "good", "detail": "Anchors East to Mod AM and West to Mod PM under clear 35° slope GTI rather than generic daytime labels." },
+        { "name": "SLF Authority Lock", "severity": "warn", "detail": "Keeps SLF Level 3 Wind Slab warning prominent and forbids LLM from downplaying lee-aspect slab risk on GO days." },
+        { "name": "Fresh IMIS Telemetry", "severity": "info", "detail": "Displays live TIT2 snow-surface min (-14.2°C) and +23 cm 24h delta only when station age is ≤ 2h." },
+        { "name": "Valley-Exit Integration", "severity": "info", "detail": "Folds ENG 1036 m snow depth (38 cm) and exit status directly into Snow Base to save vertical mobile space." },
+        { "name": "Live Brunni Ops Shown", "severity": "good", "detail": "Includes Brunni status line because the upstream feed updated today and passed the staleness gate." },
+        { "name": "@here Ping Enabled", "severity": "good", "detail": "Triggers Discord @here notification exclusively on GO / BOOK PTO verdicts." }
+      ]
+    },
+    {
+      "id": "strategic-book-pto",
+      "tab_label": "Strategic · BOOK PTO",
+      "tab_sub": "14-Day Storm + Chart",
+      "badge": "BOOK PTO",
+      "accent": "#10B981",
+      "ping": "@here",
+      "bot_name": "FreerideDecisionEngine",
+      "bot_tag": "APP",
+      "timestamp": "Mon Dec 28 · 18:12 CET",
+      "title": "[STRATEGIC] BOOK PTO",
+      "subtitle": "High-confidence cold storm cycle (Dec 31–Jan 2) followed by prime low-wind bluebird clearing (Sun Jan 3 & Mon Jan 4).",
+      "summary_bullets": [
+        "Lock Mon Jan 4 (PTO) paired with Sun Jan 3 (Wknd): 50-member ECMWF ensemble shows 58% chance of ≥ 20 cm in D4–6 with FzLvl dropping below 600 m.",
+        "Ignore the Day 11 Thu 01-07 single-model ECMWF spike (59 cm) — GFS sits at 8.5 cm and ensemble support stops at D10.",
+        "Near-term 72h stays quiet (~4 cm median); use Dec 29–30 only for groomer/touring reconnaissance before the storm arrives Thu night."
+      ],
+      "fields": [
+        {
+          "name": "Stand Snow & Storm Confidence",
+          "value": "**72h (D1–3):** ~4 cm (collapsed spread)\n**D4–6 (Dec 31–Jan 2):** 35.5 cm Ens P50 (P25–P75: 22.5–50.0 cm) · **58% ≥ 20 cm**\n**144h Total:** 39.0 cm Ens P50 · **62% ≥ 30 cm** · Confidence: **HIGH**",
+          "inline": false
+        },
+        {
+          "name": "Base, SLF & Regime",
+          "value": "**Valley Base (ENG 1036 m):** 14 cm (rising toward 35–40 cm after Jan 2)\n**SLF Current:** Level 2+ · Wind Slab > 2200 m\n**6d Regime:** North Stau storm pulse Thu 31–Fri 01 → High Pressure clearing Sun 03",
+          "inline": false
+        },
+        {
+          "name": "Top PTO Windows",
+          "value": "• **Fri Jan 1 · Holiday** (High) — Deep storm skiing, cold snow, low viz\n• **Sun Jan 3 · Wknd** (High) — Post-storm bluebird reset, 22 km/h gusts\n• **Mon Jan 4 · PTO** (High) — Quiet weekday bluebird, 20 km/h gusts\n*Bluebird Candidates (deduped): Wed Dec 30 (pre-storm, 6.0h sun)*",
+          "inline": false
+        }
+      ],
+      "outlook_table": "Date      I  E  G FzL  S  Gst\nMon 12-28 2  3  2 1.6k 1  96!\nTue 12-29 1  1  0 1.1k 5  42\nWed 12-30 0  1  1 1.0k 6  28\nThu 12-31 14 11 10 1.1k 1 58\nFri 01-01 19 16 14 0.8k 0 52\nSat 01-02 9  8  7 0.5k 2  34\nSun 01-03 0  0  0 0.4k 8  22\nMon 01-04 0  0  0 0.6k 8  20\nTue 01-05 2  4  1 1.3k 3  38\nWed 01-06 6  12 4 1.4k 1  46\nThu 01-07 -  59 9 1.3k 0  64!\nFri 01-08 -  11 5 0.9k 2  40\nSat 01-09 -  2  1 0.8k 6  26\nSun 01-10 -  1  0 0.9k 7  24",
+      "chart": {
+        "src": "assets/strategic-14d-chart.png",
+        "alt": "Engelberg (Stand 2428m) 14-Day Snow and Freezing Level chart showing ICON, ECMWF, GFS bars, Ensemble P25-P75 band, P50 dashed line for D1-10, and clipped 59cm outlier annotation on Thu 01-07.",
+        "caption": "Rendered directly by freeride_brief.charts.render_strategic_chart() — click to zoom"
+      },
+      "footer": "14-Day Table ≤ 29 chars/line · Outlier-Capped Chart · SLF / MeteoSwiss / Open-Meteo",
+      "physics_json": {
+        "mode": "strategic",
+        "generated_at": "2026-12-28T18:12:00+01:00",
+        "verdict": "BOOK PTO",
+        "storm_confidence": {
+          "storm_signal": "SIGNIFICANT",
+          "confidence_tier": "HIGH",
+          "peak_window": "Dec 31–Jan 2",
+          "h72_p50_cm": 3.5,
+          "d4_6_p25_cm": 22.5,
+          "d4_6_p50_cm": 35.5,
+          "d4_6_p75_cm": 50.0,
+          "prob_d4_6_ge_20cm": 0.58,
+          "h144_p50_cm": 39.0,
+          "prob_144h_ge_30cm": 0.62,
+          "ensemble_days": 10
+        },
+        "pto_gate_passed": true,
+        "day_11_outlier": {
+          "date": "2027-01-07",
+          "ecmwf_cm": 59.0,
+          "gfs_cm": 8.5,
+          "chart_clipped": true
+        },
+        "max_table_line_chars": 29,
+        "alpspass_omitted": true
+      },
+      "guardrails": [
+        { "name": "Strategic PTO Gate", "severity": "good", "detail": "_apply_strategic_pto_gate() permits BOOK PTO only when ensemble confidence is HIGH/MEDIUM; LOW automatically downgrades to WATCH." },
+        { "name": "Day 8–14 Outlier Chart Cap", "severity": "warn", "detail": "Detects Thu 01-07 ECMWF 59 cm outlier (>40 cm and >1.8× D1–7 peak), clips y-axis for legibility, and annotates 59cm↑." },
+        { "name": "Summary 3-Bullet Cap", "severity": "info", "detail": "Enforces concise, non-redundant executive summaries readable on a phone lockscreen." },
+        { "name": "Mobile Table ≤ 29 Chars", "severity": "info", "detail": "Every monospace row in the 14-day outlook stays ≤ 29 characters to prevent horizontal wrapping on 390px Discord screens." },
+        { "name": "Deterministic Window Tags", "severity": "good", "detail": "Applies · PTO, · Wknd, and · Holiday tags deterministically and deduplicates Bluebird Candidates against Top PTO Windows." },
+        { "name": "Degenerate Range Collapse", "severity": "info", "detail": "Collapses narrow 72h spreads to ~4 cm instead of verbose ranges like 3–4 cm." }
+      ]
+    },
+    {
+      "id": "backtest-scorecard",
+      "tab_label": "Backtest Scorecard",
+      "tab_sub": "Calibration & Accuracy",
+      "badge": "SCORECARD",
+      "accent": "#5865F2",
+      "ping": null,
+      "bot_name": "FreerideDecisionEngine",
+      "bot_tag": "APP",
+      "timestamp": "Mon Dec 28 · 08:05 CET",
+      "title": "📊 Freeride Backtest Scorecard (Demo Window)",
+      "subtitle": "Option C compact verification summary scored against automated Open-Meteo + clamped SLF IMIS outcomes and manual Discord /outcome logs.",
+      "summary_bullets": [],
+      "fields": [
+        {
+          "name": "Dataset Summary",
+          "value": "**Window:** 32 unique tactical days (54 raw runs scored 1×/day canonical)\n**Coverage:** 29 AM Confirm · 25 Evening Preview · 18 manual `/outcome` logs",
+          "inline": false
+        },
+        {
+          "name": "Tactical Verification (Stand 2428 m)",
+          "value": "• **Open-Meteo 24h Snow:** MAE **3.1 cm** · Bias **+0.6 cm** · RMSE 4.4 cm\n• **Clamped IMIS `TIT2`:** MAE **3.8 cm** · Bias **-0.4 cm**\n• **Wind-Hold Exact:** **84.4%** · vs. Field Log: **88.9%**\n• **Run Split (AM vs. Eve):** AM MAE **2.7 cm** · Eve MAE **3.6 cm**\n• **Per-Model:** `icon_ch1` MAE **2.9 cm** · `icon_ch2` MAE **3.4 cm**",
+          "inline": false
+        },
+        {
+          "name": "vs. Manual `/outcome` (18 field days)",
+          "value": "• **Verdict Agreement:** **83.3%** (15/18 exact · 0 GO-when-NO-GO misses)\n• **Stand Visibility:** **77.8%** exact class (`Whiteout`/`Flat`/`Good`)\n• **Snow Quality:** **72.2%** exact flag (crust detection **6/7** hits)",
+          "inline": false
+        },
+        {
+          "name": "Strategic Verification (Ensemble)",
+          "value": "• **72h Cumulative:** MAE **6.4 cm** · Bias **+1.2 cm** · IQR Coverage **52%** (target ~50%)\n• **144h Cumulative:** MAE **11.8 cm** · Bias **+2.5 cm** · IQR Coverage **48%**\n• **Brier Scores:** `≥ 15 cm` **0.14** · `≥ 30 cm` **0.19**",
+          "inline": false
+        }
+      ],
+      "footer": "Illustrative Demo Metrics · Canonical 1×/Day Scoring · /scorecard Cloudflare Worker",
+      "physics_json": {
+        "report_type": "option_c_backtest_scorecard",
+        "is_illustrative_demo": true,
+        "dataset": {
+          "unique_tactical_days": 32,
+          "raw_runs": 54,
+          "am_confirm_runs": 29,
+          "evening_preview_runs": 25,
+          "manual_outcome_logs": 18
+        },
+        "tactical_metrics": {
+          "open_meteo_mae_cm": 3.1,
+          "open_meteo_bias_cm": 0.6,
+          "imis_clamped_mae_cm": 3.8,
+          "imis_clamped_bias_cm": -0.4,
+          "wind_hold_exact_pct": 84.4,
+          "wind_hold_vs_field_pct": 88.9,
+          "am_mae_cm": 2.7,
+          "eve_mae_cm": 3.6,
+          "icon_ch1_mae_cm": 2.9,
+          "icon_ch2_mae_cm": 3.4
+        },
+        "manual_outcome_agreement": {
+          "verdict_pct": 83.3,
+          "stand_visibility_pct": 77.8,
+          "snow_quality_pct": 72.2,
+          "crust_recall": "6/7",
+          "false_go_on_nogo": 0
+        },
+        "strategic_metrics": {
+          "h72_mae_cm": 6.4,
+          "h72_iqr_coverage_pct": 52,
+          "h144_mae_cm": 11.8,
+          "h144_iqr_coverage_pct": 48,
+          "brier_ge_15cm": 0.14,
+          "brier_ge_30cm": 0.19
+        }
+      },
+      "guardrails": [
+        { "name": "Canonical 1×/Day Scoring", "severity": "info", "detail": "Prevents double-counting days with both Evening Preview and AM Confirm runs, while keeping AM vs. Evening accuracy splits visible." },
+        { "name": "IMIS Snow-Depth Clamping", "severity": "warn", "detail": "Clamps wind-scour and settling artifacts on TIT2 before scoring snowfall MAE so negative deltas do not distort verification." },
+        { "name": "Embed Budget Enforcement", "severity": "info", "detail": "_enforce_embed_budget(..., max_chars=5800) guarantees Discord embeds never fail silently on large reports." },
+        { "name": "Zero-DB History Branch", "severity": "good", "detail": "Stores analyses, outcomes, and reports/latest_backtest.md on a dedicated git branch read directly by the Cloudflare Worker." }
+      ]
+    }
+  ]
+}

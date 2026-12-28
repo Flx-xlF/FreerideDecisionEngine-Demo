@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engelberg Tactical Brief</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 16px; background: #f4f6f8; color: #1a202c; }
+  .container { max-width: 640px; margin: 0 auto; background: #ffffff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .banner { padding: 20px; color: #ffffff; }
+  .banner-GO { background: #1e7e34; }
+  .banner-MARGINAL { background: #d97706; }
+  .banner-NO-GO { background: #c53030; }
+  .section { padding: 16px 20px; border-bottom: 1px solid #e2e8f0; }
+  .metrics-table { width: 100%; border-collapse: collapse; }
+  .metrics-table td { width: 25%; padding: 10px; background: #f8fafc; border: 1px solid #e2e8f0; text-align: center; }
+  .metric-val { font-size: 18px; font-weight: 700; color: #0f172a; }
+  .metric-lbl { font-size: 11px; color: #64748b; text-transform: uppercase; }
+  table.data { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.data th, table.data td { padding: 8px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  .footer { padding: 16px 20px; font-size: 11px; color: #64748b; background: #f8fafc; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="banner banner-{{ verdict.verdict }}">
+    <div style="font-size:12px; text-transform:uppercase; letter-spacing:1px;">Engelberg Tactical · {{ tactical_phase_label }} · {{ target_day_str }}</div>
+    <h1 style="margin:4px 0 6px; font-size:24px;">{{ verdict.verdict }}</h1>
+    <div style="font-size:15px;">{{ verdict.headline }}</div>
+  </div>
+
+  <div class="section">
+    <table class="metrics-table">
+      <tr>
+        <td>
+          <div class="metric-val">+{{ snapshot.analytics.truebsee_snow.overnight_cm }} / {{ snapshot.analytics.stand_snow.overnight_cm }} cm</div>
+          <div class="metric-lbl">Overnight (1800/2428m)</div>
+        </td>
+        <td>
+          <div class="metric-val">{{ snapshot.analytics.snow_quality_flag }}</div>
+          <div class="metric-lbl">Snow Quality</div>
+        </td>
+        <td>
+          <div class="metric-val">{{ snapshot.analytics.max_gust_kmh }} km/h</div>
+          <div class="metric-lbl">Wind ({{ snapshot.analytics.wind_hold_risk }})</div>
+        </td>
+        <td>
+          <div class="metric-val">{% if snapshot.slf_bulletin and snapshot.slf_bulletin.danger_rating %}{{ snapshot.slf_bulletin.danger_rating }}{{ (snapshot.slf_bulletin.subdivision or '')|replace('plus', '+')|replace('minus', '-')|replace('neutral', '') }}{% else %}N/A{% endif %}</div>
+          <div class="metric-lbl">{% if snapshot.analytics.slf_covers_target_date is sameas false %}⏳ Pre-17:00 (Today's Bulletin){% else %}SLF Danger{% endif %}</div>
+        </td>
+      </tr>
+    </table>
+    {% if snapshot.analytics.slf_covers_target_date is sameas false and snapshot.analytics.slf_validity_note %}
+    <p style="font-size:12px; color:#b45309; margin:8px 0 0;"><em>{{ snapshot.analytics.slf_validity_note }}</em></p>
+    {% endif %}
+  </div>
+
+  {% if snapshot.analytics.elevation_matrix %}
+  <div class="section">
+    <h2 style="margin-top:0; font-size:16px;">3-Band Altitude Matrix (1800 / 2428 / 3020 m)</h2>
+    <table class="data" style="width:100%; border-collapse:collapse; font-size:12px;">
+      <tr style="border-bottom:1px solid #cbd5e1; text-align:left;">
+        <th style="padding:4px;">Band</th>
+        <th style="padding:4px;">Temp</th>
+        <th style="padding:4px;">24h Snow / Rain</th>
+        <th style="padding:4px;">Surface</th>
+        <th style="padding:4px;">Light</th>
+      </tr>
+      {% for b in snapshot.analytics.elevation_matrix %}
+      <tr style="border-bottom:1px solid #e2e8f0;">
+        <td style="padding:4px;">{{ b.name }} ({{ b.elevation_m }}m)</td>
+        <td style="padding:4px;">{% if b.temp_min_c is not none %}{{ b.temp_min_c }}..{{ b.temp_max_c }}°C{% else %}—{% endif %}</td>
+        <td style="padding:4px;">{{ b.snow_24h_cm }} cm / {{ b.rain_24h_mm }} mm</td>
+        <td style="padding:4px;">{{ b.surface_label }}</td>
+        <td style="padding:4px;">{{ b.visibility_class }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% if snapshot.analytics.visibility_recommendation %}
+    <p style="font-size:12px; color:#475569; margin:6px 0 0;"><em>{{ snapshot.analytics.visibility_recommendation }}</em></p>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {% if snapshot.analytics.intraday_windows or snapshot.analytics.surface_physics %}
+  <div class="section">
+    <h2 style="margin-top:0; font-size:16px;">AM vs. PM Window &amp; Surface Physics</h2>
+    {% for w in snapshot.analytics.intraday_windows %}
+      <p style="font-size:12px; margin:4px 0;"><strong>{{ w.station_name }} {{ w.window_label }}:</strong> {{ w.snow_cm }} cm, gusts {{ w.max_gust_kmh }} km/h, {{ w.visibility_class }}</p>
+    {% endfor %}
+    {% if verdict.intraday_plan %}
+      <p style="font-size:13px; margin:6px 0;"><strong>Execution Plan:</strong> {{ verdict.intraday_plan }}</p>
+    {% endif %}
+    {% if snapshot.analytics.surface_physics %}
+      <p style="font-size:12px; margin:4px 0;"><strong>Overnight Refreeze:</strong> {{ snapshot.analytics.surface_physics.overnight_refreeze_flag }}</p>
+      <p style="font-size:12px; margin:4px 0;"><strong>Surface Hoar Risk:</strong> {{ snapshot.analytics.surface_physics.surface_hoar_risk }}</p>
+      {% if snapshot.analytics.surface_physics.live_station_label %}
+        <p style="font-size:12px; margin:4px 0;"><strong>{{ snapshot.analytics.surface_physics.live_station_label }}:</strong> {{ ('%.1f'|format(snapshot.analytics.surface_physics.live_temp_c)) if snapshot.analytics.surface_physics.live_temp_c is not none else 'N/A' }}°C, wind {{ ('%.0f'|format(snapshot.analytics.surface_physics.live_wind_kmh)) if snapshot.analytics.surface_physics.live_wind_kmh is not none else 'N/A' }} km/h</p>
+      {% endif %}
+      {% if snapshot.analytics.surface_physics.telemetry_note %}
+        <p style="font-size:12px; color:#b45309; margin:4px 0;"><em>{{ snapshot.analytics.surface_physics.telemetry_note }}</em></p>
+      {% endif %}
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <div class="section">
+    <h2 style="margin-top:0; font-size:16px;">Freeride &amp; Touring Briefing</h2>
+    <ul style="padding-left:18px; margin:8px 0;">
+      {% for item in verdict.executive_summary %}
+      <li style="margin-bottom:6px;">{{ item }}</li>
+      {% endfor %}
+    </ul>
+    <p style="font-size:13px; margin:8px 0;"><strong>Terrain &amp; Aspect Notes:</strong> {{ verdict.terrain_and_touring_notes }}</p>
+    <p style="font-size:13px; margin:8px 0;"><strong>AlpsPass:</strong> {{ verdict.alpspass_recommendation }}</p>
+    {% if snapshot.analytics.sector_exposure %}
+    <p style="font-size:12px; margin:6px 0;"><strong>Snow Preservation:</strong> {{ snapshot.analytics.sector_exposure.snow_preservation_line }}</p>
+    <p style="font-size:12px; margin:6px 0;"><strong>Sheltered / Fallback:</strong> {{ snapshot.analytics.sector_exposure.sheltered_fallback_line }}</p>
+    {% if snapshot.analytics.sector_exposure.valley_exit_note %}
+    <p style="font-size:12px; margin:6px 0;"><strong>Valley Exits:</strong> {{ snapshot.analytics.sector_exposure.valley_exit_note }}</p>
+    {% endif %}
+    {% endif %}
+    {% if snapshot.guide_report and verdict.field_report_summary %}
+    <p style="font-size:12px; margin:6px 0;"><strong>Local Field Report ({{ snapshot.guide_report.source_name }}):</strong> {{ verdict.field_report_summary }}</p>
+    {% endif %}
+  </div>
+
+  <div class="section">
+    <h2 style="margin-top:0; font-size:16px;">Live Ops{% if not snapshot.is_evening_preview or (snapshot.titlis_live and snapshot.titlis_live.webcams) %} &amp; Webcams{% endif %}</h2>
+    {% if not snapshot.is_evening_preview %}
+    <p style="font-size:13px;"><strong>Webcam Read:</strong> {{ verdict.webcam_assessment }}</p>
+    {% endif %}
+    {% if snapshot.titlis_live and snapshot.titlis_live.lifts %}
+    <table class="data">
+      <tr><th>Lift</th><th>Status</th></tr>
+      {% for lift in snapshot.titlis_live.lifts %}
+      <tr><td>{{ lift.name }}</td><td>{{ lift.status }}</td></tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+    {% if snapshot.titlis_live and snapshot.titlis_live.webcams and not snapshot.is_evening_preview %}
+    <div style="margin-top:12px;">
+      {% for cam in snapshot.titlis_live.webcams %}
+      <img src="cid:{{ cam.cid }}" alt="{{ cam.name }}" style="max-width:100%; border-radius:6px; margin-bottom:8px;">
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="section">
+    <h2 style="margin-top:0; font-size:16px;">AlpsPass Quick Compare (72h)</h2>
+    <table class="data">
+      <tr><th>Resort</th><th>72h Snow</th><th>Max Gust</th><th>Note</th></tr>
+      <tr><td>Engelberg (Stand)</td><td>{{ snapshot.analytics.stand_snow.h72_cm }} cm</td><td>{{ snapshot.analytics.max_gust_kmh }} km/h</td><td>Baseline</td></tr>
+      {% for ap in snapshot.analytics.alpspass %}
+      <tr>
+        <td>{{ ap.resort_name }}</td>
+        <td>{{ ap.snow_72h_cm }} cm</td>
+        <td>{{ ap.max_gust_72h_kmh }} km/h</td>
+        <td>{{ ap.reason or '—' }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  {% if snapshot.analytics.foehn_status or snapshot.analytics.aspect_conditions %}
+  <div class="section">
+    <h3>Föhn / Stau &amp; Aspect Matrix (2428 m · 35°)</h3>
+    {% if snapshot.analytics.foehn_status %}
+    <p><strong>Föhn / Stau:</strong> {{ snapshot.analytics.foehn_status.regime }} — {{ snapshot.analytics.foehn_status.summary }}</p>
+    {% endif %}
+    {% if snapshot.analytics.seven_day_memory %}
+    <p><strong>7d Base Memory:</strong> {{ snapshot.analytics.seven_day_memory.summary_label }} ({{ snapshot.analytics.seven_day_memory.snowfall_7d_cm|round(1) }} cm)</p>
+    {% endif %}
+    {% if snapshot.analytics.aspect_conditions %}
+    <table class="data">
+      <tr><th>Aspect</th><th>Peak GTI</th><th>Solar Load</th><th>Wind Effect</th><th>Surface Outlook</th></tr>
+      {% for ac in snapshot.analytics.aspect_conditions %}
+      <tr>
+        <td><strong>{{ ac.aspect }}</strong></td>
+        <td>{{ ac.peak_gti_wm2|round(0)|int }} W/m²</td>
+        <td>{{ ac.solar_load }}</td>
+        <td>{{ ac.wind_effect }}</td>
+        <td>{{ ac.surface_outlook }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <div class="footer">
+    <div><strong>Deep-Dive Links:</strong>
+      {% for label, url in deep_dive_links %}
+      <a href="{{ url }}">{{ label }}</a>{% if not loop.last %} · {% endif %}
+      {% endfor %}
+    </div>
+    <p style="margin:8px 0 4px;">Attribution: WSL Institute for Snow and Avalanche Research SLF (<a href="https://www.slf.ch">www.slf.ch</a>, CC BY 4.0) · MeteoSwiss · Open-Meteo</p>
+    <div>Generated: {{ snapshot.generated_at.strftime('%Y-%m-%d %H:%M %Z') }} | Model: {{ usage.model }} | Tokens: {{ usage.total_tokens }} | Est. Cost: ${{ '%.4f'|format(usage.estimated_cost_usd) }} (CHF {{ '%.4f'|format(usage.estimated_cost_chf) }})</div>
+  </div>
+</div>
+</body>
+</html>
