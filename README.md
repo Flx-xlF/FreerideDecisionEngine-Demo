@@ -4,7 +4,7 @@
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-F20587?style=flat-square&logo=github)](https://flx-xlf.github.io/FreerideDecisionEngine-Demo/)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/Pytest-183_Passing-10b981?style=flat-square&logo=pytest&logoColor=white)](tests/)
+[![Tests](https://img.shields.io/badge/Pytest-181_Passing-10b981?style=flat-square&logo=pytest&logoColor=white)](tests/)
 [![Edge](https://img.shields.io/badge/Edge-Cloudflare_Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)](discord_trigger/src/index.js)
 [![Data](https://img.shields.io/badge/Open_Data-SLF_%C2%B7_MeteoSwiss_%C2%B7_Open--Meteo-18181B?style=flat-square)](src/freeride_brief/fetchers/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)](LICENSE)
@@ -48,7 +48,11 @@ flowchart LR
 | **Model Routing & FinOps** | 5-tier synthesis cascade + lite extractor models + per-run token/cost tracking in `history_record.json` | Route simple extraction to fast/cheap tiers and reserve reasoning models for high-value synthesis with strict cost visibility |
 | **Closed-Loop Evaluation & HITL** | Daily IMIS/Open-Meteo verification, `/outcome` human ratings, Brier scores, and historical lead-time replays | Pair automated telemetry ground truth with lightweight human-in-the-loop feedback before tuning prompts or thresholds |
 | **Flow-of-Work Adoption** | Verdict-adaptive mobile Discord embeds, slash commands (`/brief`, `/outcome`, `/scorecard`), and outlier-capped charts | Meet users in their existing communication channels with concise, scannable outputs tailored to decision urgency |
-| **Resilient Engineering Rigor** | Bounded HTTP retries, `>2h` staleness guards, graceful `None` degradation, and 183 offline pytest unit tests | Design every external dependency to degrade cleanly with automated offline tests covering failure modes |
+| **Resilient Engineering Rigor** | Bounded HTTP retries, `>2h` staleness guards, graceful `None` degradation, and 181 offline pytest unit tests | Design every external dependency to degrade cleanly with automated offline tests covering failure modes |
+
+### Architecture & Governance Docs
+* **[ADR-001: Deterministic Physics & Post-LLM Guards](docs/adr-001-deterministic-physics-guards.md)** — Why core snowpack physics, verdict overrides, and mobile compaction live in deterministic Python rather than end-to-end LLM prompts, backed by live-run edge cases and replay metrics.
+* **[Governance & Safety Controls](docs/governance.md)** — Code-enforced safety gates, Cloudflare Worker auth boundaries, untrusted-feed hygiene, and public/private data licensing controls.
 
 ---
 
@@ -97,7 +101,7 @@ All quantitative mountain assessments are computed deterministically in `analyti
 | **LLM Synthesis** | Google Gemini API (Free-Tier Cascade) | Strict JSON schema output with deterministic post-synthesis guards |
 | **Edge Trigger** | [Cloudflare Workers](https://workers.cloudflare.com/) | Zero-dependency JS Worker (`discord_trigger/`) for `/brief`, `/outcome`, `/scorecard` |
 | **Automation & History** | GitHub Actions + `history` branch | Zero-database JSON persistence for analyses, outcomes, and backtest reports |
-| **Test Suite** | [pytest](https://docs.pytest.org/) | 183 unit tests covering fetchers, physics, guards, charts, Discord, and backtesting |
+| **Test Suite** | [pytest](https://docs.pytest.org/) | 181 unit tests covering fetchers, physics, guards, charts, Discord, and backtesting |
 | **Demo Showcase** | Vanilla HTML/CSS/JS + [GitHub Pages](https://pages.github.com/) | Zero-build static viewer in `docs/` deployed via `.github/workflows/deploy-pages.yml` |
 
 ---
@@ -132,7 +136,7 @@ python3 -m http.server 8000 --directory docs
    .venv/bin/pip install -r requirements.txt
    cp .env.example .env
    ```
-2. **Run the full test suite (183 tests, zero network calls):**
+2. **Run the full test suite (181 tests, zero network calls):**
    ```bash
    .venv/bin/pytest -v
    ```
